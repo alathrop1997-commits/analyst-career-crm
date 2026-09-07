@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyst Career CRM</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">A</div><div><strong>Analyst Career CRM</strong><span>U.S. + Canada</span></div></div>
+  <nav id="nav"></nav>
+  <div class="side-note">A growing directory for analyst careers. Public professional records are refreshed on a rotating sector schedule and stamped in the <strong>Audit</strong> field when added.</div>
+</aside>
+<main>
+<header class="topbar"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Career contacts, companies and recruiting firms in one workspace.</p></div><div class="top-actions"><button class="btn" onclick="reloadDirectory()">Check for updates</button><button class="btn" onclick="exportCurrent()">Export CSV</button><button class="btn primary" onclick="openAdd()">+ Add</button></div></header>
+<div class="mobile-nav" id="mobileNav"></div>
+<div class="content">
+<section id="dashboard" class="section active"></section>
+<section id="contacts" class="section"></section>
+<section id="companies" class="section"></section>
+<section id="agencies" class="section"></section>
+<section id="opportunities" class="section"></section>
+<section id="outreach" class="section"></section>
+<section id="refresh" class="section"></section>
+<section id="guide" class="section"></section>
+</div>
+</main>
+</div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle"></h3><button class="x" onclick="closeModal()">×</button></div><form id="form" class="form-grid"></form><div class="modal-foot"><button class="btn danger" id="deleteBtn" onclick="deleteCurrent()" type="button">Delete</button><div><button class="btn" onclick="closeModal()" type="button">Cancel</button><button class="btn primary" onclick="saveRecord()" type="button">Save</button></div></div></div></div>
+<input id="importFile" type="file" accept=".json" hidden onchange="importBackup(event)">
+<script src="/app.js"></script>
+</body></html>
