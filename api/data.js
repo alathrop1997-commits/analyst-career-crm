@@ -5,7 +5,7 @@ import path from 'node:path';
 const BLOB_PATH = 'analyst-career-crm/directory.json';
 
 async function starter() {
-  const p = path.join(process.cwd(), 'public', 'starter-data.json');
+  const p = path.join(process.cwd(), 'starter-data.json');
   return JSON.parse(await fs.readFile(p, 'utf8'));
 }
 
