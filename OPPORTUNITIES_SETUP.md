@@ -1,0 +1,15 @@
+# Opportunity Intelligence preview
+
+This is an additive, generic feature for the existing CRM. The public contact directory, original refresh, and browser-local tracking remain independent. Do not put owner-specific criteria, credentials, live opportunities or company strategies in this public repository.
+
+## Preview
+Open the Opportunity Intelligence link from Opportunities. Use **Preview sample layout** to test the design without any API or storage setup. Samples are explicitly fictional and cannot be saved. Preview origins have separate browser-local storage; use the existing JSON export/import for test copies only. Never import a backup over a live tracker unless you intend to replace it.
+
+## Production prerequisites (not enabled by this branch)
+1. Create a separate **private** Vercel Blob store. In Vercel settings configure its read/write token as OPPORTUNITY_BLOB_TOKEN, without replacing the existing directory's token. Scope credentials to production only unless a separate test store is available.
+2. Configure OPPORTUNITY_ACCESS_KEY as a strong random secret of at least 32 characters, different from CRON_SECRET. Enter it only in the HTTPS private-feed page. It is not stored by the page; keep it in your password manager.
+3. Configure OPPORTUNITY_PROFILE as a private server environment variable: three clearly labeled matching profiles (Personal, Consulting, Technical Services), desired roles, industries, scope, compensation and geography. Never commit these values. Existing OPENAI_API_KEY and CRON_SECRET are reused. Confirm OPENAI_REFRESH_MODEL supports Responses API web search and structured output.
+4. Review and merge only after preview and integration tests. The separate weekday schedule runs 15:30 UTC, only in production; it skips a successful same-day run. Verify plan limits for cron scheduling and API usage. The API rejects unauthenticated access, uses private no-store responses, and does not write the public directory. Preview research is deliberately disabled. A fresh feed is empty until the first successful research run.
+5. Test a correct and incorrect access key, no-store headers, private Blob permissions, research success, deduplication and local saving. Source links are model-reported and must be independently reviewed before outreach. Records older than seven days since last seen or past deadline are hidden by default, not asserted closed; retained for at most 30 days. Direct application links may expire. No applications or outreach are sent automatically.
+
+The access key protects the feed, not the public CRM as a whole. Local tracking is not server-side account storage, and anyone with access to the same browser profile can view it. Browser-local records remain on the original domain when a preview is tested. The research schedule and ChatGPT alerts are separate; synchronization of alert delivery is not implemented. Configure monitoring, stronger account authentication, rate limiting and execution locking before expanding to multiple users.
