@@ -4,12 +4,19 @@
   "functions": {
     "api/refresh.js": {
       "maxDuration": 300
+    },
+    "api/opportunity-feed.js": {
+      "maxDuration": 300
     }
   },
   "crons": [
     {
       "path": "/api/refresh",
       "schedule": "0 15 * * 1-5"
+    },
+    {
+      "path": "/api/opportunity-feed",
+      "schedule": "30 15 * * 1-5"
     }
   ]
 }
